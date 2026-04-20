@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мария үчүн 🫶🏻</title>
+    <link rel="stylesheet" href="website.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="icon" href="kyrgyzflag.png">
+</head>
+<body class="page2-body">
+
+    <div class="wrapper">
+        <h1 class="lastly-title">Акырында...</h1>
+
+        <div class="message-container">
+            <p class="congrats-text">
+                Мария, эгер сен муну окуп жатсаң, демек, видеону аягына чейин көрдүң... <br><br>
+                Мен муну айтуу керекпи же жокпу деп көпкө ойлондум, бирок чынчыл болууну чечтим. Сен керемет адамсың, сага болгон сезимдерим өзүнөн-өзү пайда болду, анткени сен ошончолук өзгөчөсүң. <br><br>
+                Бирок эң негизгиси: бул сезимдерим сени эч нерсеге милдеттендирбейт. Эгерде сенде андай сезимдер жок болсо — бул толугу менен нормалдуу нерсе. Сураныч, өзүңдү күнөөлүү сезбе. Мен сени түшүнөм жана эч качан айыптабайм.<br><br>
+                Мен болгону сага чындыкты айткым келди. Жобуң кандай болбосун, менин жашоомдо бар экениңе кубанычтамын. Мен сени абдан сүйөм🫶🏻.
+            </p>
+        </div>
+
+        <div class="button-container">
+            <a href="page2.html" class="my-button" style="background-color: #0055a4; color: white;">На русском</a>
+            <br>
+            <a href="index.html" class="my-button">← Артка кайтуу</a>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="Enya - Carribean Blue.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        var music = document.getElementById("bgMusic");
+        window.addEventListener('load', function() {
+            if (localStorage.getItem('musicPlaying') === 'true') {
+                music.currentTime = localStorage.getItem('musicTime') || 0;
+                music.play().catch(() => {
+                    document.addEventListener('click', () => { music.play(); }, {once: true});
+                });
+            }
+        });
+        setInterval(function() {
+            if (!music.paused) {
+                localStorage.setItem('musicTime', music.currentTime);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
